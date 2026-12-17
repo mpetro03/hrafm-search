@@ -18,7 +18,8 @@ See `reference_results/SUBMISSION_README.md` for the method and the original res
 | Path | What |
 |---|---|
 | `code/` | pipeline, unchanged (plus 4 helper scripts from `result_LAFM_refined/code`) |
-| `cluster/setup_env.sh` | one-time: conda env `hrafm` + build engines |
+| `environment.yml` | conda environment `hrafm` (Python 3.11, rdkit, pyscf, netCDF4, compilers) |
+| `cluster/setup_env.sh` | one-time: creates the conda env from `environment.yml` + builds engines |
 | `cluster/build_engines.sh` | builds `engines/PP.so` (ppafm 0.4.1 core, from PyPI source) and `engines/colever.so` |
 | `cluster/submit.sh` | submits one Slurm job per molecule (job array) |
 | `cluster/run_molecule.sh` | runs pipeline + validation for one molecule |
@@ -44,7 +45,8 @@ On the cluster:
 ```bash
 ssh mpetro03@login.pax.tufts.edu
 unzip hrafm-search.zip && cd hrafm-search               # skip if you cloned
-bash cluster/setup_env.sh                               # once, ~10 min
+bash cluster/setup_env.sh                               # once, ~10 min: conda env 'hrafm' + engines
+# or by hand: conda env create -f environment.yml && conda activate hrafm && bash cluster/build_engines.sh
 bash cluster/submit.sh validation                       # TOAT_exp, TOAT-Cl-2Br, H2Pc
 bash cluster/submit.sh meteorites                       # meteorite0-2
 squeue -u $USER

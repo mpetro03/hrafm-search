@@ -23,7 +23,8 @@ fi
 eval "$(conda shell.bash hook)"
 
 if ! conda env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
-  conda create -y -n "$ENV_NAME" -c conda-forge python=3.11 numpy scipy rdkit netcdf4 networkx pyscf matplotlib
+  CONDA_CMD=$(command -v mamba >/dev/null 2>&1 && echo mamba || echo conda)
+  $CONDA_CMD env create -n "$ENV_NAME" -f environment.yml
 fi
 conda activate "$ENV_NAME"
 python -c "import numpy, scipy, rdkit, netCDF4, networkx, pyscf, matplotlib; print('python packages OK')"

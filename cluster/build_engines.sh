@@ -4,14 +4,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p engines/src
-module load gcc >/dev/null 2>&1 || true          # any gcc with OpenMP works; the default 7.3 does too
+# compilers: the conda env's own (environment.yml) if present, else the system gcc (7.3 on Tufts works)
+if [ -n "${CONDA_PREFIX:-}" ] && [ -x "$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-g++" ]; then
+  CXX="$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-g++"; CC="$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-gcc"
+else
+  module load gcc >/dev/null 2>&1 || true; CXX=g++; CC=gcc
+fi
 
 if [ ! -f engines/src/ppafm-0.4.1/ppafm/cpp/ProbeParticle.cpp ]; then
   ( cd engines/src && pip download --no-deps --no-binary :all: ppafm==0.4.1 -q && tar xzf ppafm-0.4.1.tar.gz )
 fi
 ARCH=${ARCH:-"-O3"}        # set ARCH="-O3 -march=native" only if every node you run on has the same CPU type
-g++ -fPIC -std=c++11 $ARCH -fopenmp -shared engines/src/ppafm-0.4.1/ppafm/cpp/ProbeParticle.cpp -o engines/PP.so
-gcc $ARCH -ffast-math -fopenmp -shared -fPIC code/colever.c -o engines/colever.so -lm
+"$CXX" -fPIC -std=c++11 $ARCH -fopenmp -shared engines/src/ppafm-0.4.1/ppafm/cpp/ProbeParticle.cpp -o engines/PP.so
+"$CC" $ARCH -ffast-math -fopenmp -shared -fPIC code/colever.c -o engines/colever.so -lm
 
 for s in getLennardJonesFF relaxTipStrokes_omp setTip setRelax; do
   nm -D engines/PP.so | grep -q " T $s" || { echo "PP.so lacks $s"; exit 1; }

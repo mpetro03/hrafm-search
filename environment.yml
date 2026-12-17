@@ -1,0 +1,15 @@
+name: hrafm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - rdkit
+  - netcdf4
+  - networkx
+  - pyscf
+  - matplotlib
+  - pip
+  - gxx_linux-64      # C/C++ compilers with OpenMP, so the engines build the same way on any node
+  - gcc_linux-64
