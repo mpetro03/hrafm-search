@@ -4,7 +4,7 @@
 #   bash cluster/submit.sh meteorites          # meteorite0 meteorite1 meteorite2
 #   bash cluster/submit.sh all
 #   bash cluster/submit.sh TOAT_exp meteorite0 # any list of folders in data/
-# Settings (environment variables): CPUS=32 MEM=64G TIME=06:00:00 MINUTES=45 PARTITION=batch
+# Settings (environment variables): CPUS=16 MEM=32G TIME=04:00:00 MINUTES=45 PARTITION=batch
 # The search is deterministic (fixed seeds), so running the same molecule twice with the same settings gives the same answer.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -23,7 +23,7 @@ done > "$LIST"
 N=$(wc -l < "$LIST")
 sbatch --array=1-"$N" \
   --job-name=hrafm --partition="${PARTITION:-batch}" \
-  --nodes=1 --ntasks=1 --cpus-per-task="${CPUS:-32}" --mem="${MEM:-64G}" --time="${TIME:-06:00:00}" \
+  --nodes=1 --ntasks=1 --cpus-per-task="${CPUS:-16}" --mem="${MEM:-32G}" --time="${TIME:-04:00:00}" \
   --output=runs/slurm/%x_%A_%a.out \
   --export=ALL,MINUTES="${MINUTES:-45}",LIST="$LIST",REPO="$PWD" \
   --wrap='MOL=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$LIST"); bash "$REPO/cluster/run_molecule.sh" "$MOL" "$MINUTES"'

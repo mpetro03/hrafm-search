@@ -21,6 +21,8 @@ See `reference_results/SUBMISSION_README.md` for the method and the original res
 | `environment.yml` | conda environment `hrafm`, created in `sokolovlab/conda_envs/` (Python 3.11, rdkit, pyscf, netCDF4, compilers) |
 | `cluster/setup_env.sh` | one-time: creates the conda env from `environment.yml` + builds engines |
 | `cluster/build_engines.sh` | builds `engines/PP.so` (ppafm 0.4.1 core, from PyPI source) and `engines/colever.so` |
+| `config.sh` | cluster paths (env location, conda.sh) and the search budget |
+| `jobs/hrafm_array.sh` | plain `sbatch` script: one array task per molecule |
 | `cluster/submit.sh` | submits one Slurm job per molecule (job array) |
 | `cluster/run_molecule.sh` | runs pipeline + validation for one molecule |
 | `cluster/shim/sitecustomize.py` | makes `os.cpu_count()` return the cores Slurm gave the job (see below) |
@@ -56,7 +58,9 @@ squeue -u $USER
 python validation/collect.py                            # after the jobs finish
 ```
 
-Settings for `submit.sh`, as environment variables: `CPUS` (32), `MEM` (64G), `TIME` (06:00:00), `MINUTES` (45, the search budget), `PARTITION` (batch; `preempt` starts sooner but can be killed). Example: `CPUS=16 MINUTES=90 bash cluster/submit.sh TOAT_exp`.
+Or with a plain sbatch script: `sbatch jobs/hrafm_array.sh` (validation set; `--export=ALL,SET=meteorites` or `SET=all` for the others). Cluster paths are in `config.sh`.
+
+Settings for `submit.sh`, as environment variables: `CPUS` (16), `MEM` (32G), `TIME` (04:00:00), `MINUTES` (45, the search budget), `PARTITION` (batch; `preempt` starts sooner but can be killed). Example: `CPUS=16 MINUTES=90 bash cluster/submit.sh TOAT_exp`.
 
 Each run writes `runs/<molecule>_<jobid>_<task>/`: `merged.npz`, `structures.json`, `validation.json`/`.txt`, `run_info.json` (cores, wall time, versions, git commit), `log.txt`, and `work/` (intermediate search files).
 

@@ -4,6 +4,8 @@
 # Creates the conda environment "hrafm" and builds the two simulation engines into engines/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[ -f config.sh ] && source config.sh
+[ -n "${CONDA_SH:-}" ] && source "$CONDA_SH"
 ENV_NAME=${ENV_NAME:-hrafm}
 ENV_DIR=${ENV_DIR:-/cluster/home/mpetro03/sokolovlab/conda_envs}   # where the env lives
 ENV_PREFIX="$ENV_DIR/$ENV_NAME"
