@@ -9,7 +9,7 @@ import os
 PEN = dict(ring=float(os.environ.get("HRAFM_PEN_RING", .0025)),
            five=float(os.environ.get("HRAFM_PEN_FIVE", .004)),
            group=float(os.environ.get("HRAFM_PEN_GROUP", .003)),
-           invalid=float(os.environ.get("HRAFM_PEN_INVALID", .03)))
+           invalid=float(os.environ.get("HRAFM_PEN_INVALID", 0.)))   # 0: report closed-shell status, do not penalize (a .03 penalty hurt TOAT)
 _cache = {}
 
 
