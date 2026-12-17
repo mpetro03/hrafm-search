@@ -1,0 +1,16 @@
+molecule,rank,formula,misfit,weight_within_list,rings,groups,smiles,status
+meteorite0,1,C33H20N2O3,0.383,0.17,5 6 6 6 6 6 6 6,"COOH, CH3, CH2, N, N, OH",CC1=CC2=C(O)c3ccc4c(ccc5c4cnc4c6cnc7cc(C(=O)O)ccc7c6ccc54)c3C2=CC1,"leading candidate, not identified"
+meteorite0,2,C33H20N2O2,0.394,0.2,5 6 6 6 6 6 6 6,"COOH, CH3, CH2, N, N",CC1=CC2=Cc3ccc4c(ccc5c4cnc4c6cnc7cc(C(=O)O)ccc7c6ccc54)c3C2=CC1,"leading candidate, not identified"
+meteorite0,3,C34H21NO3,0.395,0.19,5 6 6 6 6 6 6 6,"COOH, CH3, CH2, N, OH",CC1=CC2=C(O)c3ccc4c(ccc5c4ccc4c6cnc7cc(C(=O)O)ccc7c6ccc54)c3C2=CC1,"leading candidate, not identified"
+meteorite0,4,C34H21NO3,0.397,0.15,5 6 6 6 6 6 6 6,"COOH, CH3, CH2, N, OH",CC1=CC2=C(O)c3ccc4c(ccc5c4cnc4c6ccc7cc(C(=O)O)ccc7c6ccc54)c3C2=CC1,"leading candidate, not identified"
+meteorite0,5,C34H21NO4,0.4,0.03,5 6 6 6 6 6 6 6,"COOH, CH3, CH3, N, O, OH",Cc1cc2c(O)c3ccc4c5cnc6c7coc8cc(C(=O)O)ccc8c7ccc6c5ccc4c3c2cc1C,not identified
+meteorite0,6,C34H21NO2,0.404,0.26,5 6 6 6 6 6 6 6,"COOH, CH3, CH2, N",CC1=CC2=Cc3ccc4c(ccc5c4ccc4c6cnc7cc(C(=O)O)ccc7c6ccc54)c3C2=CC1,not identified
+meteorite1,1,C41H18N2O3,0.441,0.48,6 6 6 6 6 6 6 6 5 6 5 5,"N, O, CH2, =O, N, =O",O=c1c2c3ocnc3c3cc4c(c(c3-2)c2ccc3c5cc6c(cc5cc(=O)c3c12)cc1cc2ccnc3ccc6c1c23)=CCC=C4,not identified
+meteorite1,2,C41H18N2O4,0.442,0.12,6 6 6 6 6 6 6 6 5 6 5 5,"N, O, CH2, =O, N, =O, OH",O=c1c2c3ocnc3c3cc4c(c(c3-2)c2cc(O)c3c5cc6c(cc5cc(=O)c3c12)cc1cc2ccnc3ccc6c1c23)=CCC=C4,not identified
+meteorite1,3,C41H18N2O3,0.443,0.41,6 6 6 6 6 6 6 6 5 6 5 5,"N, O, CH2, =O, N, =O",O=C1C(=O)c2c(ccc3c2cc2c4c(cc5c(c43)=CCC=C5)-c3ncoc3-2)=c2cc3c(cc21)cc1c2c3ccc3nccc(c32)C=1,not identified
+meteorite2,1,C36H19NO5,0.509,0.11,6 6 6 6 6 6 6 6 6,"OH, OH, =O, CH2, OH, N, =O",O=C1C(O)=Cc2cc3c(c(O)c2=C1O)C(=O)c1cc2cc4cc5c(c6cc7ccccc7c(c2cc1C=3)c46)=CN=CC5,not identified
+meteorite2,2,C36H19NO5,0.509,0.11,6 6 6 6 6 6 6 6 6,"OH, OH, =O, CH2, OH, N, =O",O=c1ccc2c(c1)cc1c3c(cc4cc5cc6c(=O)c7c(O)c8c(O)cc(O)cc8cc7cc6cc5c2c41)CC=NC=3,not identified
+meteorite2,3,C35H19NO4S,0.509,0.11,6 6 6 6 6 6 6 6 6,"OH, OH, =O, CH2, OH, N, S",O=c1c2c(O)c3c(O)cc(O)cc3sc-2cc2cc3c(cc4cc5c(c6cc7ccccc7c3c46)=CN=CC5)cc12,not identified
+meteorite2,4,C36H21NO4,0.512,0.32,6 6 6 6 6 6 6 6 6,"OH, OH, OH, CH2, OH, N",Oc1cc(O)c2c(O)c3c(O)c4cc5cc6cc7c(c8cc9ccccc9c(c5cc4cc3cc2c1)c68)=CN=CC7,not identified
+meteorite2,5,C37H20O5,0.517,0.18,6 6 6 6 6 6 6 6 6,"OH, OH, =O, CH2, OH, =O",O=C1c2cc3cc4cc5c(c6cc7ccccc7c(c3cc2C=c2cc3c(c(O)c21)=C(O)C=C(O)C3=O)c46)=CC=CC5,not identified
+meteorite2,6,C37H20O5,0.517,0.17,6 6 6 6 6 6 6 6 6,"OH, OH, =O, CH2, OH, =O",O=C1C(O)=Cc2cc3c(c(O)c2=C1O)C(=O)c1cc2cc4cc5c(c6cc7ccccc7c(c2cc1C=3)c46)=CC=CC5,not identified

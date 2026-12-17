@@ -1,0 +1,32 @@
+{
+  "_about": "Reference structures for the validation molecules. 'smiles' is the full structure; leave it null when only part of the structure is known. 'framework' is optional and compared after stripping everything outside the rings. 'baseline' is what the unchanged pipeline reported in HRAFM_submission/README.md, for comparison.",
+  "TOAT_exp": {
+    "name": "TOAT (trioxo-azatriangulene)",
+    "smiles": "O=c1c2cccc3c(=O)c4cccc5c(=O)c6cccc1c6n(c23)c45",
+    "source": "Bonds read from reference_results/TOAT_fitted.xyz (the structure the submission used as the true TOAT), with RDKit rdDetermineBonds. C21H9NO3.",
+    "used_for_tuning": true,
+    "baseline": {"automatic_misfit": 0.24, "note": "all six rings, central N and all three true O found; three extra O groups added"}
+  },
+  "TOAT-Cl-2Br": {
+    "name": "TOAT carrying one Cl and two Br",
+    "smiles": null,
+    "framework": "O=c1c2cccc3c(=O)c4cccc5c(=O)c6cccc1c6n(c23)c45",
+    "source": "Core assumed to be TOAT; positions of Cl and Br not recorded here. FILL IN 'smiles' if you know them. Note: the search has a Cl group but no Br group, so an exact match is impossible with the current code.",
+    "used_for_tuning": false,
+    "baseline": {"automatic_misfit": 0.43, "true_structure_misfit": 0.32, "note": "wrong rings, reported 'not identified'"}
+  },
+  "H2Pc": {
+    "name": "free-base phthalocyanine",
+    "smiles": "c1ccc2c(c1)c3nc4c5ccccc5c(n4)nc6c7ccccc7c([nH]6)nc8c9ccccc9c(n8)nc2[nH]3",
+    "source": "Standard structure, C32H18N8. The scans hold two orientations that the submission merged by hand; the automatic merge does not do this, and the 16-membered inner ring cannot be built by the search.",
+    "used_for_tuning": false,
+    "baseline": null
+  },
+  "PTCDA": {
+    "name": "PTCDA",
+    "smiles": "O=C1OC(=O)c2ccc3c4ccc5c6c(ccc(c7ccc1c2c73)c64)C(=O)OC5=O",
+    "source": "Standard structure, C24H8O6. Only one scan in the folder, so merging gains nothing.",
+    "used_for_tuning": false,
+    "baseline": null
+  }
+}

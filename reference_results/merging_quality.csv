@@ -1,0 +1,7 @@
+molecule,frames,heights,df_noise_single_Hz,df_noise_merged_Hz,df_gain,current_gain,median_n_eff,FRC_A
+TOAT,10,10,0.087,0.062,1.42,1.43,1.9,0.96
+TOAT-Cl-2Br,20,17,0.101,0.066,1.52,1.41,2.4,1.03
+meteorite1,16,15,0.209,0.108,1.94,1.9,2.3,0.85
+meteorite2,10,9,0.141,0.115,1.23,1.38,2.2,0.79
+meteorite0,5,5,0.203,0.157,1.29,1.23,1.9,1.01
+H2Pc,15,8,0.235,0.172,1.36,0.78,4.5,1.08

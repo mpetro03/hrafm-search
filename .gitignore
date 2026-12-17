@@ -1,0 +1,9 @@
+data/
+runs/
+engines/*.so
+engines/src/
+*.npz
+*.pkl
+*.tgz
+__pycache__/
+.DS_Store

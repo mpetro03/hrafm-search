@@ -1,0 +1,39 @@
+section,chain,family,misfit,misfit_absolute,misfit_detail
+met2,acene flat,"Flat, fused rings",0.3271,0.197,0.419
+met2,acene saturated,Saturated or alkyl,0.6441,0.547,0.728
+met2,phenacene saturated,Saturated or alkyl,0.6007,0.466,0.71
+met2,alkyl upright,Saturated or alkyl,0.6055,0.5,0.695
+met2,alkyl flat,Saturated or alkyl,0.6657,0.522,0.783
+met2,6-5 NH alternating,"Flat, fused rings",0.3456,0.23,0.431
+met2,6-5 NH same side,"Flat, fused rings",0.3608,0.239,0.451
+met2,6-5 O alternating,"Flat, fused rings",0.3535,0.238,0.44
+met2,6-5 O same side,"Flat, fused rings",0.4082,0.269,0.511
+met2,6-5 S alternating,"Flat, fused rings",0.3481,0.218,0.441
+met2,6-5 S same side,"Flat, fused rings",0.3466,0.209,0.444
+met2,6-5 CH2 alternating,"Flat, fused rings",0.3822,0.226,0.491
+met2,6-5 CH2 same side,"Flat, fused rings",0.4603,0.299,0.578
+met0,phenacene flat,"Flat, fused rings",0.335,0.252,0.401
+met0,acene flat,"Flat, fused rings",0.4274,0.312,0.518
+met0,acene saturated,Saturated or alkyl,0.4757,0.368,0.563
+met0,alkyl upright,Saturated or alkyl,0.4241,0.335,0.497
+met0,phenacene saturated,Saturated or alkyl,0.4166,0.312,0.5
+met0,alkyl flat,Saturated or alkyl,0.4675,0.364,0.552
+met0,6-5 NH alternating,"Flat, fused rings",0.3401,0.254,0.409
+met0,6-5 NH same side,"Flat, fused rings",0.389,0.298,0.462
+met0,6-5 O alternating,"Flat, fused rings",0.3739,0.27,0.455
+met0,6-5 O same side,"Flat, fused rings",0.4021,0.294,0.487
+met0,6-5 S alternating,"Flat, fused rings",0.4567,0.336,0.552
+met0,6-5 S same side,"Flat, fused rings",0.4553,0.321,0.558
+met0,6-5 CH2 alternating,"Flat, fused rings",0.5172,0.391,0.618
+met0,6-5 CH2 same side,"Flat, fused rings",0.5461,0.481,0.605
+met2,anthraquinone-like (2 C=O),"Flat, fused rings",0.3521,0.218,0.448
+met2,phenacene flat,"Flat, fused rings",0.32,0.193,0.409
+met2,"acene, one CH2 ring","Flat, fused rings",0.3975,0.259,0.499
+met2,"acene, 2 N","Flat, fused rings",0.3764,0.238,0.476
+met2,"acene, NH NH ring","Flat, fused rings",0.3703,0.229,0.471
+met2,"acene, O O ring (dioxin)","Flat, fused rings",0.3819,0.247,0.48
+met2,"acene, S S ring","Flat, fused rings",0.37,0.221,0.474
+met1,phenacene flat,"Flat, fused rings",0.5446,0.338,0.692
+met1,acene flat,"Flat, fused rings",0.5803,0.364,0.736
+met1,acene saturated,Saturated or alkyl,0.7469,0.631,0.847
+met1,phenacene saturated,Saturated or alkyl,0.7167,0.573,0.836

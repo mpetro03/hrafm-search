@@ -1,0 +1,7 @@
+numpy
+scipy
+rdkit
+netCDF4
+networkx
+pyscf
+matplotlib
