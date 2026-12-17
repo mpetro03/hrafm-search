@@ -3,7 +3,7 @@
 Hackathon challenge **1.4 — Molecular Structure Determination by High-resolution Scanning Probe Microscopy**
 (Eric Altman, Yale; Percy Zahl, BNL).
 
-**Team:** _add names_ · **Licence:** MIT (see `LICENSE`)
+**Team:** Nishant Kumar, Ankit Bansal, Mikhail Petrov · **Licence:** MIT (see `LICENSE`)
 
 The workflow takes several constant-height CO-tip frequency-shift (Δf) scans of one molecule and returns ranked
 candidate structures (atoms and connectivity) with a fit-quality verdict that is allowed to say *"not identified"*,
@@ -62,6 +62,20 @@ came from hand-guided runs with extra starting chains and are not reproduced by 
 |---|---|
 | Substituent **positions** | all 3 true C=O sites found; 6 of 9 C–H sites correct with clear margins; 2 false groups, both flagged *unresolved*, and a third already preferring H |
 | Substituent **identity** | NH2 chosen over C=O at all 3 true sites (margins 0.004–0.008) |
+
+**Fixed-core mode on TOAT-Cl-2Br** (TOAT core given; Br group added; 12 sites × 10 groups, 2 rounds, 5.5 min): misfit 0.309
+(blind search 0.366 with a wrong 10-ring core; true structure 0.32 per the first submission).
+
+| | Result |
+|---|---|
+| Halogen **positions** | the three symmetric outer-ring positions stand out in two independent runs (up to 0.13 better than H) |
+| Halogen **identity** | all three assigned Br (true: 1 Cl + 2 Br); Br beats CH3/Cl by 0.019–0.027 at two sites, 0.003 at the third; Cl vs Br not separable |
+| O groups | O placed at 2 of 3 C=O sites; 3 extra C=O at C–H sites |
+
+A misfit below the true structure's means the extra groups absorb model error (no electrostatics), so a lower misfit alone
+does not mean a better structure.
+
+![TOAT-Cl-2Br fixed core](docs/figures/core_TOAT-Cl-2Br_Br.png)
 
 The identity error has a clear physical cause: the density-based model has **no electrostatics**, and C=O and NH2 differ
 mainly in charge. That is the next fix (point charges on molecule and CO tip). The blind search avoids the error only
