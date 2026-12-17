@@ -3,7 +3,7 @@
 Hackathon challenge **1.4 — Molecular Structure Determination by High-resolution Scanning Probe Microscopy**
 (Eric Altman, Yale; Percy Zahl, BNL).
 
-**Team:** Nishant Kumar, Ankit Bansal, Mikhail Petrov · **Licence:** MIT (see `LICENSE`)
+**Team:** Nishant Kumar (Tufts University), Ankit Bansal (Georgia Institute of Technology), Mikhail Petrov (Tufts University) · **Licence:** MIT (see `LICENSE`)
 
 The workflow takes several constant-height CO-tip frequency-shift (Δf) scans of one molecule and returns ranked
 candidate structures (atoms and connectivity) with a fit-quality verdict that is allowed to say *"not identified"*,
