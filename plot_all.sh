@@ -11,7 +11,8 @@ for RUN in runs/*/ runs_fixed/*/; do
 done
 for RUN in runs_core/*/; do
   RUN=${RUN%/}; [ -f "$RUN/work/core.out" ] || continue
-  MOL=$(basename "$RUN"); MOL=${MOL%_*}; MZ=$(ls -t runs/${MOL}*/merged.npz runs/TOAT_*/merged.npz 2>/dev/null | head -1)
+  MOL=$(basename "$RUN"); MOL=${MOL%_*}; KEY=$MOL; [ "$MOL" = TOAT_exp ] && KEY=TOAT
+  MZ=$(ls -t runs/${KEY}_[0-9]*/merged.npz 2>/dev/null | head -1)        # the baseline merge it started from
   [ -f "$RUN/merged.npz" ] && MZ=$RUN/merged.npz
   python code_fixed/plot_overlay.py "$RUN" --merged "$MZ" --out figures/core_$(basename $RUN).png || true
 done
