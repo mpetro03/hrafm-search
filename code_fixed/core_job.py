@@ -30,7 +30,7 @@ def table(rows,m,p,margin,site_map):
 if __name__=='__main__':
     import scoring
     Jb=pickle.load(open(sys.argv[4],'rb')); setcfg(Jb['cube']); m=Jb['mol']; m=A.Mol(**m) if isinstance(m,dict) else m; p=Jb['p']; t0=time.time()
-    groups=Jb.get('groups') or ['H','=O','OH','NH2','CH3','Cl','COOH','N','CH2']; margin=Jb.get('margin',.005); site_map=Jb.get('site_map',{})
+    groups=Jb.get('groups') or ['H','=O','OH','NH2','CH3','Cl','Br','COOH','N','CH2']; margin=Jb.get('margin',.005); site_map=Jb.get('site_map',{})
     j,p=lm(*m.atoms(),p,POSE,3); j,p=lm(*m.atoms(),p,MID,6); print('core fitted: misfit %.4f'%j,'t %.0f'%(time.time()-t0),flush=True)
     rounds=[]
     with Pool(Jb.get('nproc',4)) as P:

@@ -48,7 +48,7 @@ def simscore(sim,el,X,E,zo,q=None,full=False):
     with quiet(): _,_,_,d=sim.df(el,X,E['box'],zo,zo,q)
     S=lcn(np.clip(d[0],-60,60)); r=wncc(S,E['e'],E['W']); return (r,S,d[0]) if full else r
 # ---------------------------------------------------------------- geometry of a growing molecule
-GA=('=O','OH','CH3','NH2','COOH','Cl'); GROUPS=['=O','OH','CH3','NH2','COOH','N','NH','O','S','CH2']
+GA=('=O','OH','CH3','NH2','COOH','Cl','Br'); GROUPS=['=O','OH','CH3','NH2','COOH','N','NH','O','S','CH2']
 def polygon(p,q,n):
     a=2*np.pi/n; v=q-p; c=q; out=[]
     for _ in range(n-2): v=np.array([np.cos(a)*v[0]-np.sin(a)*v[1],np.sin(a)*v[0]+np.cos(a)*v[1]]); c=c+v; out.append(c)
@@ -118,6 +118,7 @@ class Mol:
             elif g=='=O': add('O',1.22,0)
             elif g=='OH': add('O',1.36,0); add('H',1.68,.91)
             elif g=='Cl': add('Cl',1.74,0)
+            elif g=='Br': add('Br',1.89,0)      # added: aryl C-Br bond length
             elif g=='NH2': add('N',1.38,0); add('H',1.88,.87); add('H',1.88,-.87)
             elif g=='CH3': add('C',1.51,0); add('H',1.87,0,1.03); add('H',1.87,.89,-.51); add('H',1.87,-.89,-.51)
             elif g=='COOH': add('C',1.48,0); add('O',2.09,1.05); add('O',2.15,-1.17); add('H',3.1,-1.)

@@ -19,6 +19,7 @@ def lewis(m):
         if g=='NH2': add(i,'N')
         if g=='CH3': add(i,'C')
         if g=='Cl': add(i,'Cl')
+        if g=='Br': add(i,'Br')
         if g=='COOH': k=add(i,'C'); add(k,'O',Chem.BondType.DOUBLE); add(k,'O')
     if unpaired: return None,unpaired
     q=rw.GetMol(); Chem.SanitizeMol(q); return Chem.MolToSmiles(q),0

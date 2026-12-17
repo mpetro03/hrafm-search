@@ -28,3 +28,9 @@ group misfits, site position in the image and the matching atom of the input SMI
 
 Tiny test here (TOAT core, 2 sites, groups H/=O/OH, 1 round, 1.7 min): the true C=O carbon got an O group (OH and =O
 tied, flagged unresolved; H clearly worse), the true C-H site kept H.
+
+## Br group (new)
+
+`Br` is a side group (`afmsolve.atoms`: C–Br 1.89 Å; `lewis.py`; default group list of fixed-core mode). The force-field
+tables already had Br; its free-atom density is computed once with PySCF and cached. Tiny test: Br at a TOAT C=O site
+is rejected (misfit 0.517 vs 0.346 for H); bromochlorobenzene builds as `Clc1ccc(Br)cc1`.

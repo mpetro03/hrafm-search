@@ -93,7 +93,7 @@ because NH2 is not in its group list.
 
 1. Electrostatics in the density-based model; rerun the TOAT fixed-core test as before/after.
 2. Keep a side group only if it beats H also on a held-out height.
-3. Fixed-core runs for meteorite1/2 from the paper's proposed cores; more groups (CHO, ester, ethyl, Br, missing-H radical).
+3. Fixed-core runs for meteorite1/2 from the paper's proposed cores; more groups (CHO, ester, ethyl, missing-H radical; Br added).
 4. Confidence from stability: repeat the side-group test under tip, height and merge perturbations.
 5. Later: a per-site side-group classifier trained on simulations, checked by the physics fit.
 

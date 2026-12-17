@@ -40,7 +40,7 @@ def core_skeleton(r, W, E, A, hold=.5):
 def main():
     a = argparse.ArgumentParser(); a.add_argument('input'); a.add_argument('out'); a.add_argument('--core', required=True)
     a.add_argument('--rounds', type=int, default=2); a.add_argument('--max-sites', type=int, default=0)
-    a.add_argument('--groups', default='H,=O,OH,NH2,CH3,Cl,COOH,N,CH2'); a.add_argument('--margin', type=float, default=.005)
+    a.add_argument('--groups', default='H,=O,OH,NH2,CH3,Cl,Br,COOH,N,CH2'); a.add_argument('--margin', type=float, default=.005)
     a.add_argument('--exclude', default=''); o = a.parse_args(); os.makedirs(o.out, exist_ok=True); t0 = time.time()
     if o.input.endswith('.npz'):
         z = np.load(o.input); M = (z['x_A'], z['y_A'], z['tip_height_A'], z['df_Hz'].astype(float), z['current'].astype(float), z['n_effective'].astype(float), z['molecule_mask'])
