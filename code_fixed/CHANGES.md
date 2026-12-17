@@ -15,3 +15,16 @@ Everything else is identical to `code/` (the submission code). Engines (`PP.so`,
 `rescore.py` applies 1, 3, 5, 6 and 7 to a finished baseline run without a new search. Only 2 (and the search side of 1) needs a rerun.
 
 Not changed (on purpose, for a clean comparison): search budget, group lists, priors, thresholds, the merge.
+
+## Fixed-core mode (new)
+
+`fixed_core.py` (driver) and `core_job.py`: the core is given as a SMILES; the blind ring search is skipped and the run
+is spent on side groups. Steps: PPAFM pose fit of the core (both mirror images) -> skeleton (rings, ring hetero atoms,
+central N kept) -> density-based fit of tip and pose -> every edge site x every group, each refitted -> groups that beat
+the current one by more than `--margin` (0.005) are adopted -> refit -> repeat (`--rounds`, default 2).
+Output `core_result.json`: per round and per site the current group, best group, runner-up, margin, `unresolved`, all
+group misfits, site position in the image and the matching atom of the input SMILES; final structure, misfit, SMILES;
+`core_final.xyz`. Job script: `run_core.sh`.
+
+Tiny test here (TOAT core, 2 sites, groups H/=O/OH, 1 round, 1.7 min): the true C=O carbon got an O group (OH and =O
+tied, flagged unresolved; H clearly worse), the true C-H site kept H.
