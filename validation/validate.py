@@ -87,7 +87,7 @@ def search_skeletons(run_dir, code_dir, n):
     import afmsolve  # noqa: F401  (class definitions for unpickling)
     F = pickle.load(open(f, "rb"))["final"]
     J = np.array([x[0] + .0025 * len(x[1].R) + .012 * len(x[1].G) for x in F])
-    return [(float(F[i][0]), F[i][1]) for i in np.argsort(J)][:n]
+    return [(float(x[0]), x[1]) for x in F]
 
 
 def heavy(m):
@@ -129,9 +129,10 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     a.add_argument("--truth", default=os.path.join(here, "truth.json"))
     a.add_argument("--code", default=os.path.join(here, "..", "code"))
+    a.add_argument("--file", default="structures.json", help="e.g. structures_rescored.json")
     o = a.parse_args()
 
-    sj = os.path.join(o.run_dir, "structures.json")
+    sj = os.path.join(o.run_dir, o.file)
     if not os.path.exists(sj):
         sys.exit(f"no structures.json in {o.run_dir} (did the run finish?)")
     S = json.load(open(sj))
@@ -153,8 +154,11 @@ def main():
                  formula=CalcMolFormula(m) if m else None, rings=c.get("rings"), groups=c.get("groups"),
                  valid_structure=m is not None)
         g = m
-        if m is None and sk is not None and n < len(sk) and abs(sk[n][0] - c["misfit"]) < 1e-3:
-            g = skeleton_mol(sk[n][1]); r["judged_from"] = "search skeleton (no closed-shell structure)"
+        hit = None
+        if m is None and sk is not None:
+            hit = next((x for x in sk if abs(x[0] - c["misfit"]) < 5e-5 and [len(q) for q in x[1].R] == c.get("rings")), None)
+        if hit is not None:
+            g = skeleton_mol(hit[1]); r["judged_from"] = "search skeleton (no closed-shell structure)"
             r["heavy_atoms"] = "".join(f"{e}{k}" for e, k in sorted(heavy(g).items()))
         if g is not None and frame is not None:
             r["framework"] = ring_part(g, False) == ring_part(frame, False)
@@ -192,7 +196,12 @@ def main():
     if summary["top1_framework_correct"] is not None:
         conf = (top.get("verdict") or "").startswith("consistent")
         summary["verdict_honest"] = conf == bool(summary["top1_framework_correct"]) or not conf
-    json.dump(dict(summary=summary, candidates=rows), open(os.path.join(o.run_dir, "validation.json"), "w"), indent=1)
+    for k in ("gap_top1_top2", "heldout"):
+        if k in S: summary[k] = S[k]
+    if "side_groups" in S:
+        sg = S["side_groups"]["sites"]; summary["side_sites_unresolved"] = f"{sum(x['unresolved'] for x in sg)} of {len(sg)}"
+    name = "validation.json" if o.file == "structures.json" else "validation_" + o.file.replace("structures_", "")
+    json.dump(dict(summary=summary, candidates=rows), open(os.path.join(o.run_dir, name), "w"), indent=1)
 
     print(f"== {o.molecule}: {len(rows)} candidates")
     for k, v in summary.items():

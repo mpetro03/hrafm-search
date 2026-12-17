@@ -3,17 +3,24 @@
   "TOAT_exp": {
     "name": "TOAT (trioxo-azatriangulene)",
     "smiles": "O=c1c2cccc3c(=O)c4cccc5c(=O)c6cccc1c6n(c23)c45",
-    "source": "Bonds read from reference_results/TOAT_fitted.xyz (the structure the submission used as the true TOAT), with RDKit rdDetermineBonds. C21H9NO3.",
+    "source": "Bonds read from reference_results/TOAT_fitted.xyz (the structure the submission used as the true TOAT), with RDKit rdDetermineBonds. C21H9NO3. Used to tune priors, penalties, thresholds and side-group calibration.",
     "used_for_tuning": true,
-    "baseline": {"automatic_misfit": 0.24, "note": "all six rings, central N and all three true O found; three extra O groups added"}
+    "baseline": {
+      "automatic_misfit": 0.24,
+      "note": "all six rings, central N and all three true O found; three extra O groups added"
+    }
   },
   "TOAT-Cl-2Br": {
     "name": "TOAT carrying one Cl and two Br",
     "smiles": null,
     "framework": "O=c1c2cccc3c(=O)c4cccc5c(=O)c6cccc1c6n(c23)c45",
-    "source": "Core assumed to be TOAT; positions of Cl and Br not recorded here. FILL IN 'smiles' if you know them. Note: the search has a Cl group but no Br group, so an exact match is impossible with the current code.",
-    "used_for_tuning": false,
-    "baseline": {"automatic_misfit": 0.43, "true_structure_misfit": 0.32, "note": "wrong rings, reported 'not identified'"}
+    "source": "Core assumed to be TOAT; positions of Cl and Br not recorded here. FILL IN 'smiles' if you know them. Note: the search has a Cl group but no Br group, so an exact match is impossible with the current code. Used, with TOAT, to set the 0.33/0.40 verdict thresholds.",
+    "used_for_tuning": true,
+    "baseline": {
+      "automatic_misfit": 0.43,
+      "true_structure_misfit": 0.32,
+      "note": "wrong rings, reported 'not identified'"
+    }
   },
   "H2Pc": {
     "name": "free-base phthalocyanine",
