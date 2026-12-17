@@ -76,6 +76,19 @@ Caveats on the references:
 
 Baseline from the submission (automatic runs): TOAT misfit 0.24 with the correct rings and three extra O groups; TOAT-Cl-2Br 0.43, wrong rings, reported "not identified".
 
+## Smoke test (before the cluster)
+
+The unchanged pipeline was run end to end on `TOAT_exp` with 2 cores and `--minutes 5` (25 min wall time):
+
+- merge: 10 of 10 scans aligned, agreement 0.90-1.00
+- top candidate misfit 0.258 (submission baseline 0.24 with a 45-min budget), verdict "consistent"
+- correct six-ring framework and central N; one O too many (C21NO4 against C21NO3)
+- **all six final candidates have `smiles: null`**: they carry OH where TOAT has C=O, which leaves no
+  closed-shell structure. The final list therefore does *not* hold only complete-valence structures in an
+  automatic run. `validate.py` judges such candidates from the search skeleton in `work/grow.out`.
+- the side-group check (`work/audit.out`) prefers =O at site 13 over the H in the final structure; that
+  result is not used by `run_pipeline.py`.
+
 ## Parallelism
 
 - **Across molecules**: fully independent. `submit.sh` runs one Slurm array task per molecule, so all molecules run at the same time.

@@ -17,9 +17,11 @@ OUT=${OUT:-hrafm_data.tgz}
 [ -d "$SRC" ] || { echo "share not mounted: $SRC"; exit 1; }
 LIST=$(mktemp)
 for m in "${MOLS[@]}"; do
-  ( cd "$SRC" && find "$m" -maxdepth 1 -type f -name '*.nc' ) >> "$LIST"
+  if [ -d "$SRC/$m" ]; then ( cd "$SRC" && find "$m" -maxdepth 1 -type f -name '*.nc' ) >> "$LIST"; else echo "  (no folder $m, skipped)"; fi
 done
-( cd "$SRC" && find result_LAFM_refined/merged_data -maxdepth 1 -type f \( -name '*.npz' -o -name '*.csv' \) ) >> "$LIST"
+if [ -d "$SRC/result_LAFM_refined/merged_data" ]; then
+  ( cd "$SRC" && find result_LAFM_refined/merged_data -maxdepth 1 -type f \( -name '*.npz' -o -name '*.csv' \) ) >> "$LIST"
+fi
 ( cd "$SRC" && [ -f nc-sources.txt ] && echo nc-sources.txt ) >> "$LIST" || true
 echo "$(wc -l < "$LIST") files:"; for m in "${MOLS[@]}"; do printf "  %-12s %3d scan files\n" "$m" "$(grep -c "^$m/" "$LIST")"; done
 COPYFILE_DISABLE=1 tar -czf "$OUT" -C "$SRC" -T "$LIST"
@@ -33,5 +35,5 @@ else
   echo "copy it over with:"
   echo "  scp $OUT $DEST:$REMOTE_REPO/"
   echo "then on the cluster:"
-  echo "  cd $REMOTE_REPO && mkdir -p data && tar -xzf $OUT -C data && mv data/result_LAFM_refined/merged_data data/merged && rmdir data/result_LAFM_refined && rm $OUT"
+  echo "  cd $REMOTE_REPO && mkdir -p data && tar -xzf $OUT -C data && mv data/result_LAFM_refined/merged_data data/merged; rmdir data/result_LAFM_refined; rm $OUT"
 fi
