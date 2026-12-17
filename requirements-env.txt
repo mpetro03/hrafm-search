@@ -1,0 +1,9 @@
+# Installed with pip into a bare conda Python 3.11 env (see cluster/setup_env.sh).
+# All have manylinux wheels that bundle their C libraries, so no conda solve and no LD_LIBRARY_PATH fixes.
+numpy
+scipy
+rdkit
+netCDF4
+networkx
+pyscf
+matplotlib

@@ -4,11 +4,6 @@ _R=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 ENV_NAME=${ENV_NAME:-hrafm}
 ENV_DIR=${ENV_DIR:-/cluster/home/mpetro03/sokolovlab/conda_envs}
 [ -n "${CONDA_SH:-}" ] && source "$CONDA_SH"
-if ! command -v conda >/dev/null 2>&1; then
-  for m in miniforge anaconda/2023.07.tuftsai anaconda; do module load "$m" >/dev/null 2>&1 && break || true; done
-fi
-command -v conda >/dev/null 2>&1 || source "$HOME/miniforge3/etc/profile.d/conda.sh"
-eval "$(conda shell.bash hook)"
 conda activate "$ENV_DIR/$ENV_NAME"
 export REPO=${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 export AFM_LIBS="$REPO/engines"                     # run_pipeline.py copies PP.so and colever.so from here

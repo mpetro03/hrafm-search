@@ -5,7 +5,7 @@
 set -euo pipefail
 MOL=$1; MINUTES=${2:-${MINUTES:-45}}
 REPO=${REPO:-$(cd "$(dirname "$0")/.." && pwd)}; export REPO
-source "$REPO/cluster/env.sh"
+set +u; source "$REPO/cluster/env.sh"; set -u
 TAG=${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-local}}${SLURM_ARRAY_TASK_ID:+_$SLURM_ARRAY_TASK_ID}
 OUT="$REPO/runs/${MOL}_${TAG}"; mkdir -p "$OUT"
 DATA="$REPO/data/$MOL"

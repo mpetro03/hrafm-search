@@ -1,43 +1,29 @@
 #!/bin/bash -l
-# One-time setup on the cluster. Run from the repo root on a login node:
+# One-time setup. Same recipe as the CellViT env: a bare conda Python, everything else with pip.
+# Run from the repo root (a tmux session on the login node is fine; nothing here is heavy):
+#     tmux new -s hrafm            # reattach later: tmux attach -t hrafm
 #     bash cluster/setup_env.sh
-# Creates the conda environment "hrafm" and builds the two simulation engines into engines/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[ -f config.sh ] && source config.sh
-[ -n "${CONDA_SH:-}" ] && source "$CONDA_SH"
-ENV_NAME=${ENV_NAME:-hrafm}
-ENV_DIR=${ENV_DIR:-/cluster/home/mpetro03/sokolovlab/conda_envs}   # where the env lives
+source ./config.sh                                   # ENV_DIR, ENV_NAME, CONDA_SH
 ENV_PREFIX="$ENV_DIR/$ENV_NAME"
-# keep conda's download cache next to the envs, not in the home folder
-export CONDA_PKGS_DIRS=${CONDA_PKGS_DIRS:-$(dirname "$ENV_DIR")/conda_pkgs}
-mkdir -p "$ENV_DIR" "$CONDA_PKGS_DIRS"
+set +u; source "$CONDA_SH"; set -u
+mkdir -p "$ENV_DIR"
 
-# --- conda: use the cluster module if there is one, otherwise install Miniforge in $HOME
-if ! command -v conda >/dev/null 2>&1; then
-  for m in miniforge anaconda/2023.07.tuftsai anaconda; do
-    module load "$m" >/dev/null 2>&1 && break || true
-  done
-fi
-if ! command -v conda >/dev/null 2>&1; then
-  if [ ! -x "$HOME/miniforge3/bin/conda" ]; then
-    echo "No conda module found: installing Miniforge into \$HOME/miniforge3"
-    curl -fsSL -o /tmp/miniforge.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
-    bash /tmp/miniforge.sh -b -p "$HOME/miniforge3"
-  fi
-  source "$HOME/miniforge3/etc/profile.d/conda.sh"
-fi
-eval "$(conda shell.bash hook)"
-
+# 1. bare conda env with only Python (solves in seconds, even with the classic solver)
 if [ ! -d "$ENV_PREFIX/conda-meta" ]; then
-  CONDA_CMD=$(command -v mamba >/dev/null 2>&1 && echo mamba || echo conda)
-  $CONDA_CMD env create -p "$ENV_PREFIX" -f environment.yml
+  conda create -y -p "$ENV_PREFIX" python=3.11
 fi
-conda activate "$ENV_PREFIX"
-echo "environment: $ENV_PREFIX"
-python -c "import numpy, scipy, rdkit, netCDF4, networkx, pyscf, matplotlib; print('python packages OK')"
+set +u; conda activate "$ENV_PREFIX"; set -u
 
+# 2. everything else from pip wheels
+pip install --no-cache-dir -r requirements-env.txt
+python -c "import numpy, scipy, rdkit, netCDF4, networkx, pyscf, matplotlib; print('python packages OK:', 'numpy', numpy.__version__, 'rdkit', rdkit.__version__, 'pyscf', pyscf.__version__)"
+pip freeze > "$ENV_PREFIX/pip-freeze.txt"            # exact versions, for the record
+
+# 3. the two simulation engines (system gcc; the default 7.3 has OpenMP)
 bash cluster/build_engines.sh
+
 echo
-echo "Setup done. Next: put the data in data/ (scripts/push_data.sh, run on your Mac), then"
-echo "    bash cluster/submit.sh validation"
+echo "environment: $ENV_PREFIX"
+echo "Next: data into data/ (scripts/push_data.sh on your Mac), then  sbatch jobs/hrafm_array.sh"

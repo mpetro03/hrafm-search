@@ -4,12 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p engines/src
-# compilers: the conda env's own (environment.yml) if present, else the system gcc (7.3 on Tufts works)
-if [ -n "${CONDA_PREFIX:-}" ] && [ -x "$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-g++" ]; then
-  CXX="$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-g++"; CC="$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-gcc"
-else
-  module load gcc >/dev/null 2>&1 || true; CXX=g++; CC=gcc
-fi
+CXX=${CXX:-g++}; CC=${CC:-gcc}                     # system gcc; 7.3 (Tufts default) has OpenMP
 
 if [ ! -f engines/src/ppafm-0.4.1/ppafm/cpp/ProbeParticle.cpp ]; then
   ( cd engines/src && pip download --no-deps --no-binary :all: ppafm==0.4.1 -q && tar xzf ppafm-0.4.1.tar.gz )

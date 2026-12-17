@@ -18,8 +18,9 @@ See `reference_results/SUBMISSION_README.md` for the method and the original res
 | Path | What |
 |---|---|
 | `code/` | pipeline, unchanged (plus 4 helper scripts from `result_LAFM_refined/code`) |
-| `environment.yml` | conda environment `hrafm`, created in `sokolovlab/conda_envs/` (Python 3.11, rdkit, pyscf, netCDF4, compilers) |
-| `cluster/setup_env.sh` | one-time: creates the conda env from `environment.yml` + builds engines |
+| `config.sh` paths | env at `sokolovlab/conda_envs/hrafm`, conda from `~/miniconda3` |
+| `requirements-env.txt` | pip packages for the env (bare conda Python 3.11 + pip, like the CellViT env) |
+| `cluster/setup_env.sh` | one-time: bare conda env + pip packages + builds engines |
 | `cluster/build_engines.sh` | builds `engines/PP.so` (ppafm 0.4.1 core, from PyPI source) and `engines/colever.so` |
 | `config.sh` | cluster paths (env location, conda.sh) and the search budget |
 | `jobs/hrafm_array.sh` | plain `sbatch` script: one array task per molecule |
@@ -47,11 +48,9 @@ On the cluster:
 ```bash
 ssh mpetro03@login.pax.tufts.edu
 unzip hrafm-search.zip && cd hrafm-search               # skip if you cloned
-bash cluster/setup_env.sh                               # once, ~10 min: env + engines
-# env goes to /cluster/home/mpetro03/sokolovlab/conda_envs/hrafm (set ENV_DIR to change);
-# conda's package cache to /cluster/home/mpetro03/sokolovlab/conda_pkgs
-# by hand: conda env create -p /cluster/home/mpetro03/sokolovlab/conda_envs/hrafm -f environment.yml
-#          conda activate /cluster/home/mpetro03/sokolovlab/conda_envs/hrafm && bash cluster/build_engines.sh
+tmux new -s hrafm                                       # optional; reattach with: tmux attach -t hrafm
+bash cluster/setup_env.sh                               # once, a few minutes: bare conda Python 3.11 + pip + engines
+# env: /cluster/home/mpetro03/sokolovlab/conda_envs/hrafm (created by path, not listed by name in `conda env list`)
 bash cluster/submit.sh validation                       # TOAT_exp, TOAT-Cl-2Br, H2Pc
 bash cluster/submit.sh meteorites                       # meteorite0-2
 squeue -u $USER
